@@ -1,0 +1,51 @@
+"Generate a complete Flutter Bingo application from scratch based on the following MVC/Riverpod architecture and feature requirements:
+
+1. Core Architecture & Setup
+State Management: Use Riverpod exclusively for all state logic (Controllers).
+
+Architecture: Adhere strictly to the Model-View-Controller (MVC) pattern. Create necessary files in lib/src/screens, lib/src/widgets, lib/src/controllers, and lib/src/services.
+
+Networking: Use the http package for any non-Firebase external API calls (though Firebase will handle the primary backend needs).
+
+Dependencies: Configure pubspec.yaml with firebase_core, firebase_auth, cloud_firestore, flutter_riverpod, and http.
+
+2. Authentication and User Profiles (Firebase)
+Auth Flow: Implement a complete Register and Login module using Firebase Authentication (email/password).
+
+Session Management:
+
+For Web, use cookies to maintain the user session and prevent re-login.
+
+For Mobile, use shared_preferences to persist the user session.
+
+User Profile Menu (Top Right): Implement a persistent icon on the top-right of the main screen leading to a profile view where the authenticated user's name and stats are displayed.
+
+3. Single Player Mode (Offline)
+Board View: Create the Bingo playing screen with a 5×5 grid (25 boxes).
+
+Game Logic (Controller): Implement a SinglePlayerController that manages the 5×5 board state.
+
+Fill Board Option: Include a button to 'Fill the Board' that randomly populates the 25 boxes with unique numbers (e.g., 1-75).
+
+Interaction:
+
+Clicking a box should toggle its 'marked' state.
+
+Winning condition: Detect when a straight line (horizontal, vertical, or diagonal) of marked boxes is achieved.
+
+Winning Feedback: Show a winning animation (e.g., confetti) and the word BINGO struck out on the screen.
+
+Reset: Include a 'Lost' button (or 'New Game') during the game that resets the board and shows the 'Fill the Board' option again. No data storage is required for this mode.
+
+4. Two-Player Mode (Online, Firebase/Firestore)
+Connection: This mode requires an internet connection.
+
+Room Structure (Service/Firestore):
+
+Enable users to Create Room or Join Room (via a room ID/code).
+
+Use Firestore to store the room state, including two player IDs.
+
+Game Logic: The game flow must be tied to the user ID for matchmaking and move validation.
+
+History & Statistics: Store all two-player game history and statistics (Wins, Losses, etc.) in Firestore associated with the user's ID."

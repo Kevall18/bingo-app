@@ -1,0 +1,37 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "bingo-app-2718",
+          "appId": "1:365886076299:android:2def50c46430db79876b8e",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "bingo-app-2718",
+          "configurations": {
+            "android": "1:365886076299:android:2def50c46430db79876b8e",
+            "ios": "1:365886076299:ios:da4185af37b3fb42876b8e",
+            "web": "1:365886076299:web:639fe973bcc7b02c876b8e"
+          }
+        }
+      }
+    }
+  },
+  "hosting": {
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}
